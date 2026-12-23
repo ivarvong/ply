@@ -51,7 +51,7 @@ User-visible changes to ply, newest first. The versioning and compatibility rule
   before, once per record, with no round trip added. A new record for a server that refuses `tree:0` (Cloudflare
   Artifacts) or takes no filter now sees that one request as well, beside its one refused `tree:0`; a record that
   already says `treeFilter: 'blob:none'` or `'none'` is never asked. Results are unchanged: the same commit, trees and
-  blob. `limits.maxPathTreesBytes: 0` restores one tree per fetch. (PR number pending)
+  blob. `limits.maxPathTreesBytes: 0` restores one tree per fetch. (#333)
 
 ### Added
 
@@ -61,9 +61,9 @@ User-visible changes to ply, newest first. The versioning and compatibility rule
 - `limits.maxPathTreesBytes` (default 1 MiB, also in `WORKER_LIMITS`; 0 never asks): the budget of one path-trees
   fetch, in place of `maxPackBytes` and `maxInflatedTotal` for that fetch (at most 341 trees). An answer over it is
   dropped and that walk reads one tree per fetch from there; it never fails an operation. Before, the #218 fetch ran
-  under `maxPackBytes` and `maxInflatedTotal` themselves. (PR number pending)
+  under `maxPackBytes` and `maxInflatedTotal` themselves. (#333)
 - `ply/fetch` exports `treeWithTrees(transport, oid, filter)`: a tree and the trees `filter` brings from under it,
-  read and checked as `commitWithTrees` reads a commit's. (PR number pending)
+  read and checked as `commitWithTrees` reads a commit's. (#333)
 
 ### Telemetry
 
@@ -77,7 +77,7 @@ User-visible changes to ply, newest first. The versioning and compatibility rule
   `git.read.tree` / `git.edit.tree` span may have none (its tree came with the level above). Nine keys ply already
   emitted (`git.fetch.path_trees` and eight `git.fetch.wide.*`) are added to `test/span-contract.json` on the fetch
   spans under `git.read`, `git.ls_tree`, `git.edit` and `git.commit > git.edit`; no key is removed or retyped.
-  (PR number pending)
+  (#333)
 
 ## 0.2.0
 
