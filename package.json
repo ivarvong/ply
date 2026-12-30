@@ -7,89 +7,110 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "bun": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./edit": {
+      "bun": "./src/edit.ts",
       "types": "./dist/edit.d.ts",
       "default": "./dist/edit.js"
     },
     "./read": {
+      "bun": "./src/read.ts",
       "types": "./dist/read.d.ts",
       "default": "./dist/read.js"
     },
     "./log": {
+      "bun": "./src/log.ts",
       "types": "./dist/log.d.ts",
       "default": "./dist/log.js"
     },
     "./tree": {
+      "bun": "./src/tree.ts",
       "types": "./dist/tree.d.ts",
       "default": "./dist/tree.js"
     },
     "./tree-node": {
+      "bun": "./src/tree-node.ts",
       "types": "./dist/tree-node.d.ts",
       "default": "./dist/tree-node.js"
     },
     "./checkout": {
+      "bun": "./src/checkout.ts",
       "types": "./dist/checkout.d.ts",
       "default": "./dist/checkout.js"
     },
     "./checkout-node": {
+      "bun": "./src/checkout-node.ts",
       "types": "./dist/checkout-node.d.ts",
       "default": "./dist/checkout-node.js"
     },
     "./repo-node": {
+      "bun": "./src/repo-node.ts",
       "types": "./dist/repo-node.d.ts",
       "default": "./dist/repo-node.js"
     },
     "./client": {
+      "bun": "./src/client.ts",
       "types": "./dist/client.d.ts",
       "default": "./dist/client.js"
     },
     "./transport": {
+      "bun": "./src/transport.ts",
       "types": "./dist/transport.d.ts",
       "default": "./dist/transport.js"
     },
     "./fetch": {
+      "bun": "./src/fetch.ts",
       "types": "./dist/fetch.d.ts",
       "default": "./dist/fetch.js"
     },
     "./push": {
+      "bun": "./src/push.ts",
       "types": "./dist/push.d.ts",
       "default": "./dist/push.js"
     },
     "./packcache": {
+      "bun": "./src/packcache.ts",
       "types": "./dist/packcache.d.ts",
       "default": "./dist/packcache.js"
     },
     "./blobcache": {
+      "bun": "./src/blobcache.ts",
       "types": "./dist/blobcache.d.ts",
       "default": "./dist/blobcache.js"
     },
     "./sign": {
+      "bun": "./src/sign.ts",
       "types": "./dist/sign.d.ts",
       "default": "./dist/sign.js"
     },
     "./merge": {
+      "bun": "./src/merge.ts",
       "types": "./dist/merge.d.ts",
       "default": "./dist/merge.js"
     },
     "./rebase": {
+      "bun": "./src/rebase.ts",
       "types": "./dist/rebase.d.ts",
       "default": "./dist/rebase.js"
     },
     "./otel": {
+      "bun": "./src/otel.ts",
       "types": "./dist/otel.d.ts",
       "default": "./dist/otel.js"
     },
     "./probes": {
+      "bun": "./src/probes.ts",
       "types": "./dist/probes.d.ts",
       "default": "./dist/probes.js"
     }
   },
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "engines": {
     "node": ">=20"
