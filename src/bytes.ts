@@ -11,6 +11,7 @@ import { atOr, byteInRange } from './absent.js';
 // @types/node and @cloudflare/workers-types all declare (test/dist-types.test.js compiles dist under each).
 type Utf8Encoder = InstanceType<typeof TextEncoder>;
 type Utf8Decoder = InstanceType<typeof TextDecoder>;
+export type ByteStreamReadResult = Awaited<ReturnType<ReadableStreamDefaultReader<Uint8Array>['read']>>;
 export const te: Utf8Encoder = new TextEncoder();
 // git keeps every byte: a leading U+FEFF is part of a tree entry's name (`git ls-tree` prints it, `show HEAD:README`
 // does not find `<U+FEFF>README`), so no decoder here swallows it the way the default one does (#43). `td` is for text

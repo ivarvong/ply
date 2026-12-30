@@ -238,7 +238,7 @@ async function readMember(s: State, i: number): Promise<Result<Uint8Array, PlyEr
         s.stats.inflated += o;
         return ok(out);
       }
-      let r: ReadableStreamReadResult<Uint8Array>;
+      let r: Awaited<ReturnType<typeof reader.read>>;
       try {
         // oxlint-disable-next-line no-await-in-loop -- one member, read in order
         const got = await s.halt.race(reader.read(), drop);

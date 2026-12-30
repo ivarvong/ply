@@ -16,6 +16,7 @@ import { streamingSha1, fromHex, toHex } from './sha1.js';
 import { builtEntry, entryHead, packHeader } from './pack.js';
 import type { BuiltEntry, PackInput } from './pack.js';
 import { bufferSource, concat } from './bytes.js';
+import type { ByteStreamReadResult } from './bytes.js';
 import { plyError } from './errors.js';
 import type { ErrorOf, PlyError } from './errors.js';
 import { limitExceeded } from './limits.js';
@@ -199,7 +200,7 @@ export function streamSource(source: ReadableStream<Uint8Array>, prefix: Uint8Ar
         started = true; c.enqueue(prefix); return;
       }
       for (;;) {
-        let r: ReadableStreamReadResult<Uint8Array>;
+        let r: ByteStreamReadResult;
         // oxlint-disable-next-line no-await-in-loop -- one chunk at a time, at the request's pace
         try { r = await reader.read(); } catch (e) { open = false; await refuse(c, plyError('internal', 'pushPack: the pack stream failed; it was not sent whole', { what: 'push pack', got: read, cause: e })); return; }
         if (r.done) {
