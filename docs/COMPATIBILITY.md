@@ -71,8 +71,9 @@ Span names, kinds, parent/child structure, links and attribute keys with their v
 
 ## The artifact
 
-- **enforced** The npm tarball contains `package.json`, `README.md`, `LICENSE` and `dist/` (`files: ["dist"]`); it has
-  no dependencies and installs with lifecycle scripts off (`scripts/pack-check.mjs`).
+- **enforced** The npm tarball contains `package.json`, `README.md`, `LICENSE`, `dist/` and `src/`
+  (`files: ["dist", "src"]`); it has no dependencies and installs with lifecycle scripts off
+  (`scripts/pack-check.mjs`).
 - **enforced** Two `npm run release:prepare` runs from the same commit with the same Node, npm and locked
   TypeScript produce byte-identical tarballs (`test/release-prepare.test.js` runs it twice on one commit and compares
   the SHA-256). See docs/RELEASING.md for what can change the bytes.

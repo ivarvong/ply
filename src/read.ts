@@ -40,6 +40,7 @@ import { packStream, objectId, spInit, spStep, spFinish, treeEntries } from './f
 import { parseCommit, parseIdent, parseTree, objectHeader, TYPE, TYPE_NAME } from './objects.js';
 import { streamingSha1 } from './sha1.js';
 import { bufferSource, concat } from './bytes.js';
+import type { ByteStreamReadResult } from './bytes.js';
 import { KIND, spanOn } from './otel.js';
 import type { Span } from './otel.js';
 import { DEFAULT_LIMITS, limitsOf } from './limits.js';
@@ -686,7 +687,7 @@ export async function openBlob(t: Transport, oid: string, opts: BlobOpts = {}): 
   const inner = ds.readable.pipeThrough(verify).getReader();
   const stream = new ReadableStream<Uint8Array>({
     async pull(c) {
-      let r: ReadableStreamReadResult<Uint8Array>;
+      let r: ByteStreamReadResult;
       try { r = await inner.read(); } catch (e) { throw readFailure(e); }
       if (r.done) c.close(); else c.enqueue(r.value);
     },

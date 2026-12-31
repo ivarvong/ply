@@ -41,6 +41,7 @@ import type { PlyError } from './errors.js';
 import type { FetchRequest } from './uprequest.js';
 import type { Option, Result } from './result.js';
 import { te, concat } from './bytes.js';
+import type { ByteStreamReadResult } from './bytes.js';
 import { callbackFailed, fail } from './errors.js';
 import { DEFAULT_LIMITS, LIMIT_MEMORY_CACHE_BYTES, LIMIT_MEMORY_CACHE_ENTRIES, limitExceeded, parseLimits } from './limits.js';
 import { streamingSha1, toHex } from './sha1.js';
@@ -155,7 +156,7 @@ async function readCapped(body: ReadableStream<Uint8Array>, cap: number): Promis
     // A stream that fails part way (the origin dropped, a cache read broke) is a refusal, never a rejection: the store
     // runs unawaited beside the client's own branch.
     // oxlint-disable-next-line no-await-in-loop -- one stream, read in order
-    const step = await reader.read().then((r): Result<ReadableStreamReadResult<Uint8Array>, PlyError> => ok(r), (e: unknown): Result<ReadableStreamReadResult<Uint8Array>, PlyError> => fail('protocol', `answer: the body failed while it was read: ${thrownText(e).slice(0, 200)}`));
+    const step = await reader.read().then((r): Result<ByteStreamReadResult, PlyError> => ok(r), (e: unknown): Result<ByteStreamReadResult, PlyError> => fail('protocol', `answer: the body failed while it was read: ${thrownText(e).slice(0, 200)}`));
     if (!step.ok) return step;
     const { value, done } = step.value;
     if (done) return ok(concat(parts));
@@ -354,7 +355,7 @@ function splitVerified(source: ReadableStream<Uint8Array>, gate: Gate, counters:
   const cache = new ReadableStream<Uint8Array>({
     start(ctl) { held.ctl = ctl; },
     cancel() { finish({ kind: 'unread' }); },
-  }, { highWaterMark: CACHE_LAG_BYTES, size: chunk => chunk.length });
+  }, new ByteLengthQueuingStrategy({ highWaterMark: CACHE_LAG_BYTES }));
   const stop = (f: Fate, message: string): void => {
     if (settled) return;
     finish(f);
@@ -383,7 +384,7 @@ function splitVerified(source: ReadableStream<Uint8Array>, gate: Gate, counters:
   };
   const client = new ReadableStream<Uint8Array>({
     async pull(ctl) {
-      const read = await reader.read().then((r): Option<ReadableStreamReadResult<Uint8Array>> => ({ tag: 'some', value: r }), (e: unknown): Option<ReadableStreamReadResult<Uint8Array>> => {
+      const read = await reader.read().then((r): Option<ByteStreamReadResult> => ({ tag: 'some', value: r }), (e: unknown): Option<ByteStreamReadResult> => {
         refuse(fail('protocol', `answer: the body failed while it was read: ${thrownText(e).slice(0, 200)}`).error);
         // the client sees the origin's own failure
         ctl.error(e);
